@@ -1,5 +1,4 @@
 # Multi-Task-Face-Analysis-Emotion-Gender-and-Age-Detection-with-YOLOv8
-# Multi-Task Face Analysis: Emotion, Gender, and Age Detection with YOLOv8
 
 A real-time facial analysis pipeline that detects **emotion**, **gender**, and **age** from a single face using a dual YOLOv8 detector architecture fused with a transfer-learned age regression model. Combines object detection and continuous-value regression into one unified inference pipeline, suitable for webcam or static image input.
 

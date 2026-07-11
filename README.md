@@ -115,4 +115,4 @@ Press `q` to exit the webcam window.
 ## Author
 
 **Shahid Abbas** — Machine Learning & Software Development, HA Technologies (Private) Limited
-[GitHub](https://github.com/ShahidAbas) · [LinkedIn](www.linkedin.com/in/shahid-abbas-72598a239)
+[GitHub](https://github.com/ShahidAbas) · [LinkedIn](https://www.linkedin.com/in/shahid-abbas-72598a239/)

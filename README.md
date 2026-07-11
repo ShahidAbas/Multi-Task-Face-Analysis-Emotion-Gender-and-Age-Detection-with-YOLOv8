@@ -1,4 +1,4 @@
-# Multi-Task-Face-Analysis-Emotion-Gender-and-Age-Detection-with-YOLOv8
+# Multi-Task Face Analysis: Emotion, Gender, and Age Detection with YOLOv8
 
 A real-time facial analysis pipeline that detects **emotion**, **gender**, and **age** from a single face using a dual YOLOv8 detector architecture fused with a transfer-learned age regression model. Combines object detection and continuous-value regression into one unified inference pipeline, suitable for webcam or static image input.
 
@@ -14,33 +14,17 @@ A fusion layer matches detections from both YOLO models on the same face and pro
 
 ## Architecture
 
-┌─────────────────────┐
-                │      Input Frame      │
-                └──────────┬───────────┘
-           ┌───────────────┴───────────────┐
-           ▼                                 ▼
-┌─────────────────────┐         ┌─────────────────────┐
-│  YOLOv8n — Emotion   │         │  YOLOv8n — Gender    │
-│  9-class detection    │         │  2-class detection   │
-└──────────┬───────────┘         └──────────┬───────────┘
-           │                                 │
-           └───────────────┬─────────────────┘
-                            ▼
-              ┌─────────────────────────┐
-              │   IoU-Based Box Fusion    │
-              └────────────┬─────────────┘
-                            ▼
-              ┌─────────────────────────┐
-              │  MobileNetV2 Age Regressor│
-              │  (on fused face crop)      │
-              └────────────┬─────────────┘
-                            ▼
-              ┌─────────────────────────┐
-              │  Combined Label Output      │
-              │  "Male, 24yrs, Happy"        │
-              └─────────────────────────┘
+```mermaid
+flowchart TD
+    A[Input Frame] --> B[YOLOv8n - Emotion Detector<br/>9-class detection]
+    A --> C[YOLOv8n - Gender Detector<br/>2-class detection]
+    B --> D[IoU-Based Box Fusion]
+    C --> D
+    D --> E[MobileNetV2 Age Regressor<br/>on fused face crop]
+    E --> F["Combined Label Output<br/>'Male, 24yrs, Happy'"]
+```
 
- ## Datasets
+## Datasets
 
 | Task | Dataset | Size | Format |
 |---|---|---|---|
@@ -76,6 +60,7 @@ Full per-class breakdowns and training curves are available in the training note
 
 ## Project Structure
 
+```
 ├── models/
 │   ├── emotion_yolov8n_best.pt
 │   ├── gender_yolov8n_best.pt
@@ -85,12 +70,13 @@ Full per-class breakdowns and training curves are available in the training note
 │   └── gender_age_detection.ipynb
 ├── fusion_inference.py
 └── README.md
+```
 
 ## Installation
 
 ```bash
-git clone https://github.com/ShahidAbas/multitask-facial-analysis-yolov8.git
-cd multitask-facial-analysis-yolov8
+git clone https://github.com/ShahidAbas/<repo-name>.git
+cd <repo-name>
 pip install ultralytics torch torchvision opencv-python numpy
 ```
 

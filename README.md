@@ -75,7 +75,7 @@ Full per-class breakdowns and training curves are available in the training note
 ## Installation
 
 ```bash
-git clone https://github.com/ShahidAbas/<repo-name>.git
+[git clone] https://github.com/ShahidAbas/Multi-Task-Face-Analysis-Emotion-Gender-and-Age-Detection-with-YOLOv8.git
 cd <repo-name>
 pip install ultralytics torch torchvision opencv-python numpy
 ```
